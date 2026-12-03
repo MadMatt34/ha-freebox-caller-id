@@ -35,7 +35,7 @@ jobs:
 
       - name: Run tests with coverage
         run: |
-          pytest -q \
+          pytest -p pytest_homeassistant -q \
             --cov=custom_components.freebox_caller_id \
             --cov-report=term-missing \
             --cov-fail-under=95.1
