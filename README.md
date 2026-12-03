@@ -47,6 +47,7 @@ Tested and validated Freebox models :
 > [!NOTE]
 > Feel free to inform me with the model you are using, whether it works or not: [open issue on GitHub](https://github.com/MadMatt34/ha-freebox-caller-id/issues/new).
 
+<!-- ha-marketplace:exclude-start -->
 ---
 
 ## 🧩 Installation
@@ -67,6 +68,7 @@ Tested and validated Freebox models :
 5. Click **Add Integration** (bottom right).
 6. Search for **Freebox Caller ID** and select it, then follow Integration Setup steps
 
+<!-- ha-marketplace:exclude-end -->
 ---
 
 ## 🚀 Integration Setup
