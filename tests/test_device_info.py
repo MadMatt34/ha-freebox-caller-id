@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers import area_registry as ar
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
+from homeassistant.util import UNDEFINED
 from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.freebox_caller_id.const import DOMAIN
@@ -45,7 +47,7 @@ async def test_default_device_info(
     assert device_info.name == "Freebox Phone"
     assert device_info.manufacturer == "Free"
     assert device_info.model == "Freebox Server"
-    assert device_info.sw_version is None
+    assert device_info.sw_version is UNDEFINED
     assert device_info.configuration_url == f"http://{FREEBOX_HOST}"
 
 
@@ -130,6 +132,7 @@ async def test_device_info_updates_existing_device_metadata(
         entry.entry_id,
     )
 
+    area = ar.async_get(hass).async_create("Bureau")
     device_registry = dr.async_get(hass)
 
     device = device_registry.async_get_or_create(
@@ -143,7 +146,7 @@ async def test_device_info_updates_existing_device_metadata(
     device_registry.async_update_device(
         device.id,
         name_by_user="Téléphone fixe",
-        area_id="area_bureau",
+        area_id=area.id,
     )
 
     coordinator.system_info = {
