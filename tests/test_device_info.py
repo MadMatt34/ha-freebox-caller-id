@@ -39,14 +39,14 @@ async def test_default_device_info(
 
     device_info = coordinator.device_info
 
-    assert device_info["identifiers"] == {
+    assert device_info.identifiers == {
         (DOMAIN, ENTRY_ID),
     }
-    assert device_info["name"] == "Freebox Phone"
-    assert device_info["manufacturer"] == "Free"
-    assert device_info["model"] == "Freebox Server"
-    assert device_info.get("sw_version") is None
-    assert device_info["configuration_url"] == f"http://{FREEBOX_HOST}"
+    assert device_info.name == "Freebox Phone"
+    assert device_info.manufacturer == "Free"
+    assert device_info.model == "Freebox Server"
+    assert device_info.sw_version is None
+    assert device_info.configuration_url == f"http://{FREEBOX_HOST}"
 
 
 async def test_device_info_updates_from_model_info(
@@ -67,8 +67,8 @@ async def test_device_info_updates_from_model_info(
 
     device_info = coordinator.device_info
 
-    assert device_info["model"] == "Freebox Server (modèle Freebox Ultra)"
-    assert device_info["sw_version"] == "4.8.1"
+    assert device_info.model == "Freebox Server (modèle Freebox Ultra)"
+    assert device_info.sw_version == "4.8.1"
 
 
 async def test_device_info_falls_back_to_board_name(
@@ -84,8 +84,8 @@ async def test_device_info_falls_back_to_board_name(
 
     coordinator._update_device_info()
 
-    assert coordinator.device_info["model"] == ("Freebox Server (modèle Freebox Delta)")
-    assert coordinator.device_info["sw_version"] == "4.8.2"
+    assert coordinator.device_info.model == ("Freebox Server (modèle Freebox Delta)")
+    assert coordinator.device_info.sw_version == "4.8.2"
 
 
 async def test_device_info_does_not_rebuild_when_unchanged(
@@ -159,7 +159,7 @@ async def test_device_info_updates_existing_device_metadata(
 
     assert updated_device is not None
     assert updated_device.name_by_user == "Téléphone fixe"
-    assert updated_device.area_id == "area_bureau"
+    assert updated_device.area_id == area.id
     assert updated_device.manufacturer == "Free"
     assert updated_device.model == "Freebox Server (modèle Freebox Ultra)"
     assert updated_device.sw_version == "4.8.3"
@@ -185,5 +185,5 @@ async def test_device_info_is_preserved_when_system_info_is_cleared(
     coordinator.system_info = {}
 
     assert coordinator.device_info is device_info
-    assert coordinator.device_info["model"] == ("Freebox Server (modèle Freebox Ultra)")
-    assert coordinator.device_info["sw_version"] == "4.8.1"
+    assert coordinator.device_info.model == ("Freebox Server (modèle Freebox Ultra)")
+    assert coordinator.device_info.sw_version == "4.8.1"
