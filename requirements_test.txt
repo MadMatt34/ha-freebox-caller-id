@@ -1,4 +1,3 @@
 pytest
-pytest-homeassistant-custom-component
 pytest-cov
 phonenumberslite==9.0.41
