@@ -47,6 +47,7 @@ Modèles de Freebox testés et validés :
 > [!NOTE]
 > N'hésitez pas à m'informer du modèle que vous utilisez, que ça fonctionne ou non : [ouvrir un suivi sur GitHub](https://github.com/MadMatt34/ha-freebox-caller-id/issues/new).
 
+<!-- ha-marketplace:exclude-start -->
 ---
 
 ## 🧩 Installation
@@ -67,6 +68,7 @@ Modèles de Freebox testés et validés :
 5. Cliquer sur **Ajouter une intégration** *(en bas à droite)*.
 6. Rechercher **Freebox Caller ID** et le sélectionner, puis suivre les étapes de Configuration de l'Intégration.
 
+<!-- ha-marketplace:exclude-end -->
 ---
 
 ## 🚀 Configuration de l'intégration
